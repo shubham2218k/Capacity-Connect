@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: capacity-connect-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5000"
+      # Required: Set these in Render Dashboard (not in repo for security)
+      # - key: MONGODB_URI
+      #   sync: false
+      # - key: JWT_SECRET
+      #   sync: false
+      # - key: CLIENT_URL
+      #   value: https://capacityhub.netlify.app
+      # - key: JWT_EXPIRES_IN
+      #   value: 7d
+    autoDeploy: true
